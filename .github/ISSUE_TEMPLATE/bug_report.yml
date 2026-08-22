@@ -1,0 +1,82 @@
+name: Bug report
+description: Report a reproducible bug or incorrect scanner behavior
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve agent-skill-risk-linter.
+
+        Do not disclose security vulnerabilities, secrets, API keys, or sensitive files here. Please use the repository's private vulnerability reporting feature instead.
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched existing issues and did not find a duplicate.
+          required: true
+        - label: I removed secrets and other sensitive information from this report.
+          required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Which version or commit are you using?
+      placeholder: "v0.1.0"
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Include your operating system and Python version.
+      placeholder: "Windows 11, Python 3.12"
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem description
+      description: Clearly describe what went wrong.
+      placeholder: "The scanner reports..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Provide the smallest safe example that reproduces the problem.
+      placeholder: |
+        1. Run: skill-risk scan ...
+        2. Scan the following minimal file...
+        3. Observe...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What did you expect to happen?
+    validations:
+      required: true
+
+  - type: textarea
+    id: output
+    attributes:
+      label: Sanitized output
+      description: Paste relevant output after removing secrets and private data.
+      render: shell
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Add any other information that may help investigate the issue.
