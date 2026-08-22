@@ -1,0 +1,83 @@
+name: Detection report
+description: Report a false positive, false negative, or unclear finding
+title: "[Detection]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form to report incorrect or unclear detection behavior.
+
+        Do not include real secrets, credentials, private files, or working exploit code. Report security vulnerabilities through private vulnerability reporting.
+
+  - type: dropdown
+    id: report-type
+    attributes:
+      label: Report type
+      options:
+        - False positive
+        - False negative
+        - Unclear or misleading finding
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      placeholder: "v0.1.0"
+    validations:
+      required: true
+
+  - type: input
+    id: rule
+    attributes:
+      label: Rule ID or finding name
+      description: Enter the rule ID shown in the scanner output, if available.
+      placeholder: "Example: CMD001"
+    validations:
+      required: true
+
+  - type: textarea
+    id: sample
+    attributes:
+      label: Minimal sanitized example
+      description: Provide the smallest example that demonstrates the issue. Replace all real secrets and private values.
+      render: text
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual scanner behavior
+      description: Describe the finding produced, or the risk that was not detected.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: Explain how the scanner should classify or explain this example.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reasoning
+    attributes:
+      label: Why do you think the result is incorrect?
+      description: Include relevant context without exposing sensitive information.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: Confirmation
+      options:
+        - label: I searched existing issues for the same detection behavior.
+          required: true
+        - label: This report contains no real secrets, private data, or working exploit code.
+          required: true
