@@ -1,5 +1,5 @@
 # agent-skill-risk-linter
-
+[![test](https://github.com/chengzhipeng66/agent-skill-risk-linter/actions/workflows/test.yml/badge.svg)](https://github.com/chengzhipeng66/agent-skill-risk-linter/actions/workflows/test.yml)
 [简体中文](README.zh-CN.md)
 
 A local-first static risk linter and version-to-version permission diff for AI
